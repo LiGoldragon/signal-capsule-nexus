@@ -6,7 +6,8 @@ use datom_codec::{Actualizing, Budget, Composing, Datomizable, Path, Potential};
 use protos::{Compactable, Protosizable, ReaderBudget};
 use signal::Frame;
 use signal_capsule_nexus::{
-    Attempt, Input, Known, Label, Output, Pane, PaneId, Panes, Session, State,
+    Attempt, Input, Known, Label, Output, Owner, Pane, PaneId, Panes, PeerId, Session, State,
+    UserId,
 };
 
 fn budget() -> Budget {
@@ -70,6 +71,26 @@ fn a_subscription_reads_as_its_frames() {
         read::<Output>(&printed).expect("the printing reads back"),
         opened
     );
+}
+
+#[test]
+fn an_owner_is_a_login_or_a_peer() {
+    round_trip::<Owner>("Login.1000");
+    round_trip::<Owner>("Peer.flow");
+    assert_eq!(
+        read::<Owner>("Login.1000").expect("a login reads"),
+        Owner::Login(UserId(1000))
+    );
+    assert_eq!(
+        read::<Owner>("Peer.flow").expect("a peer reads"),
+        Owner::Peer(PeerId("flow".into()))
+    );
+    assert!(read::<Owner>("Nobody.1000").is_err());
+}
+
+#[test]
+fn a_store_refusal_reads_as_its_matrix_refusal_and_phase() {
+    round_trip::<Output>("Listed.StoreRefused.{ «store is closed» BeforeEmission }");
 }
 
 #[test]

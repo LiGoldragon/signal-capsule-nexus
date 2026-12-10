@@ -36,6 +36,10 @@ Signal
   Text.String
   Keys.⟦ String ⟧
   Label.String
+  UserId.Integer                                      ; a text caller's login
+  PeerId.String                                       ; a signal peer's entry
+  Owner.[ Login.UserId                                ; who owns a pane: a text caller by its login,
+          Peer.PeerId ]                               ; a signal peer by its binding
   State.[ Open Busy Idle Dead ]
   Attempt.[ Settled Uncertain ]
   Known.{ Pane Option<Label> State Attempt }
@@ -46,14 +50,14 @@ Signal
   SocketPath.String
   Refusal.{ ErrorCode Option<ExitStatus> Message }
   TransportRefusal.{ SocketPath Message }
-  MemoryRefusal.Message
+  MatrixRefusal.Message
   ObservedEffect.[ Done
                    Created.Pane
                    Listed.⟦ Known ⟧ ]
   StorePhase.[ BeforeEmission
                Observed.ObservedEffect
                Uncertain ]
-  StoreRefusal.{ MemoryRefusal StorePhase }
+  StoreRefusal.{ MatrixRefusal StorePhase }
   Outcome.[ Done
             Created.Pane
             Listed.⟦ Known ⟧
