@@ -1,5 +1,13 @@
 # Upgrades
 
+## 6.0.0 — generated ordinary contract identity
+
+Ethos Zero 41 generates `DIGEST` and the `Contracted` implementation for
+`Input`. The digest includes the imported Nexus wire types; it is no
+longer the hash of the ordinary source text. No variant, field or archive
+layout changes. Binary peers must rebuild with the matching Capsule
+release (Signal 16.0.0 and Nexus 0.17.0). The hand-written `Following` behavior of `Panes` is unchanged.
+
 ## 5.0.2 — Nexus dependency refresh
 
 Pins Nexus to `aaf194984f5132a55a599288bc042687cd6b708d` so Capsule and

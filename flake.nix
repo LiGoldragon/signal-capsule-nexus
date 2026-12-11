@@ -1,13 +1,19 @@
 {
   description = "signal-capsule-nexus — generated ordinary capsule-nexus Signal contract";
 
-  inputs.base.url = "github:LiGoldragon/build-base";
+  inputs = {
+    base.url = "github:LiGoldragon/build-base";
+    ethos-zero = {
+      url = "github:LiGoldragon/ethos-zero";
+      inputs.base.follows = "base";
+    };
+  };
 
   # Cargo.nix is generated from Cargo.lock by the build base's crate2nix and
   # committed, so evaluation imports no derivation:
   #   nix shell github:LiGoldragon/build-base#toolchain github:LiGoldragon/build-base#crate2nix -c crate2nix generate
   outputs =
-    { self, base }:
+    { self, base, ethos-zero }:
     base.lib.workspaceOutputs {
       cargoNix = ./Cargo.nix;
 
@@ -24,6 +30,17 @@
           };
         in
         {
+          generated = pkgs.runCommand "signal-capsule-nexus-generated" {
+            generator = ethos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            declaration = ./signal.ethos;
+            committed = ./src/generated.rs;
+            XDG_CONFIG_HOME = ./checks/configuration;
+          } ''
+            temporary="$(mktemp -d)"
+            "$generator/bin/ethos-zero" "Generate.{ [ $declaration ] $temporary }" | grep -q '^Generated'
+            cmp "$temporary/$(basename "$declaration" .ethos).rs" "$committed"
+            touch "$out"
+          '';
           # The tests under the default feature set alone.
           test-default = check "signal-capsule-nexus" [ "default" ];
           fmt = pkgs.runCommand "signal-capsule-nexus-fmt" { nativeBuildInputs = [ toolchain ]; } ''
