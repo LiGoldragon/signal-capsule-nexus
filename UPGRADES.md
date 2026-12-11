@@ -1,5 +1,9 @@
 # Upgrades
 
+## 5.0.1 dependency repin
+
+Repins nexus to 0.15.0 at 2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4. Cargo.lock, Cargo.nix and crate hashes are regenerated together.
+
 ## 5.0.0 — joint Signal 13 codec-train contract
 
 Two outputs are added to the closed ordinary contract. `Unobserved` carries
