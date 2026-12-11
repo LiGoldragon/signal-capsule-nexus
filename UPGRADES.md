@@ -1,5 +1,9 @@
 # Upgrades
 
+## 4.0.1 — joint translator dependency branch
+
+Unchanged Capsule vocabulary on Signal 12.0.0. No deployment.
+
 ## 4.0.0 — the pane's Owner; MatrixRefusal
 
 The library types take the pane's owner, `UserId.Integer`, `PeerId.String`
