@@ -1,5 +1,11 @@
 # Upgrades
 
+## 5.0.2 — Nexus dependency refresh
+
+Pins Nexus to `aaf194984f5132a55a599288bc042687cd6b708d` so Capsule and
+its ordinary contract share the same Nexus types. The ordinary vocabulary
+and greeting are unchanged.
+
 ## 5.0.1 dependency repin
 
 Repins nexus to 0.15.0 at 2cfaf660a2ccbdae42f45579f29d97b51b3ff0a4. Cargo.lock, Cargo.nix and crate hashes are regenerated together.
