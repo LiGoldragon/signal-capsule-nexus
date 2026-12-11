@@ -49,6 +49,11 @@ fn every_query_shape_round_trips() {
 fn a_response_round_trips() {
     round_trip::<Output>("Listed.AttemptInProgress.{ main wQ:pT }");
     round_trip::<Output>("SubscribeRefused.Unknown.{ main wQ:pT }");
+    round_trip::<Output>("Unobserved.Unsubmitted");
+    round_trip::<Output>("Unobserved.Rejected.Unadmitted");
+    round_trip::<Output>("Unobserved.Rejected.Undecodable");
+    round_trip::<Output>("Unobserved.Unanswered");
+    round_trip::<Output>("UnboundPeer");
 }
 
 #[test]
@@ -101,4 +106,8 @@ fn wrong_shapes_and_unknown_variants_are_refused() {
     assert!(read::<Output>("Subscribed.Changed.{ { main wQ:pT } None Sleeping Settled }").is_err());
     assert!(read::<Output>("Subscribed.Changed.{ { main wQ:pT } Idle }").is_err());
     assert!(read::<Output>("Changed.{ { main wQ:pT } Idle }").is_err());
+    assert!(read::<Output>("Unobserved").is_err());
+    assert!(read::<Output>("Unobserved.Rejected").is_err());
+    assert!(read::<Output>("Unobserved.Rejected.Unknown").is_err());
+    assert!(read::<Output>("UnboundPeer.foo").is_err());
 }

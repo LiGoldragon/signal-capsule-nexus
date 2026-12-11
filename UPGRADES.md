@@ -1,5 +1,21 @@
 # Upgrades
 
+## 5.0.0 — joint Signal 13 codec-train contract
+
+Two outputs are added to the closed ordinary contract. `Unobserved` carries
+the Nexus's typed emission failure: unsubmitted, rejected before the call,
+or unanswered after submission. `UnboundPeer` is the refusal returned to
+an unbound binary caller. Update the daemon and its clients together; existing
+operation outcomes retain their meaning.
+
+The contract is regenerated with Ethos Zero 36.0.0
+(`e6081fccf52a60b8facd8f66b79f733f5e093689`) on Datom Codec 0.40.0
+(`740e59ca7f30ab6faa675537d896fb9a38f46d1c`) and Protos 0.37.0
+(`e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3`). It uses Signal 13.0.0
+(`5864ab82392be20e01708a01c92c2e3638c49461`) and Nexus 0.14.0
+(`b2f872e57ee40cce5c94c30b157fb161fff2140c`). The lock, Cargo.nix and
+crate hashes are regenerated on the builder; the branch is not deployed.
+
 ## 4.0.1 — joint translator dependency branch
 
 Unchanged Capsule vocabulary on Signal 12.0.0. No deployment.

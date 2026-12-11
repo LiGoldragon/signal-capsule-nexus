@@ -1,5 +1,5 @@
 Signal
-[]                                                    ; imports
+[ :nexus:[ Unobserved ] ]                             ; imports
 [ Create.Workspace                                    ; inputs: one request per connection
   Start.{ Pane Command Label }
   Prompt.{ Pane Text }
@@ -14,7 +14,9 @@ Signal
   Closed.Outcome
   Listed.Outcome
   Subscribed.Stream<Panes Known>                      ; the session's live panes, then each pane that moved
-  SubscribeRefused.Outcome ]                          ; the refusal a Subscribe is answered with once
+  SubscribeRefused.Outcome                             ; the refusal a Subscribe is answered with once
+  Unobserved
+  UnboundPeer ]
 [ Session.String                                      ; types
   InstanceId.String
   Sequence.Integer
