@@ -237,7 +237,7 @@ impl datom_codec::Keying for Program {
 )]
 pub enum Executable {
     Configured,
-    Explicit(Program),
+    Program(Program),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -326,8 +326,8 @@ impl datom_codec::Keying for PeerId {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Owner {
-    Login(UserId),
-    Peer(PeerId),
+    UserId(UserId),
+    PeerId(PeerId),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -478,7 +478,7 @@ impl datom_codec::Keying for MatrixRefusal {
 )]
 pub enum ObservedEffect {
     Done,
-    Created(Pane),
+    Pane(Pane),
     Listed(alloc::vec::Vec<Known>),
 }
 #[rustfmt::skip]
@@ -489,7 +489,7 @@ pub enum ObservedEffect {
 )]
 pub enum StorePhase {
     BeforeEmission,
-    Observed(ObservedEffect),
+    ObservedEffect(ObservedEffect),
     Uncertain,
 }
 #[rustfmt::skip]
@@ -510,14 +510,14 @@ pub struct StoreRefusal {
 )]
 pub enum Outcome {
     Done,
-    Created(Pane),
+    Pane(Pane),
     Listed(alloc::vec::Vec<Known>),
-    Refused(Refusal),
+    Refusal(Refusal),
     Unknown(Pane),
     AttemptInProgress(Pane),
-    Unavailable(TransportRefusal),
+    TransportRefusal(TransportRefusal),
     Uncertain,
-    StoreRefused(StoreRefusal),
+    StoreRefusal(StoreRefusal),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -653,10 +653,14 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-163390930340870529i64),
+    ::signal::ContractDigest(7298258267881111185i64),
     &[::nexus::DIGEST],
 );
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {
     const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = DIGEST;
 }

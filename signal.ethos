@@ -33,15 +33,15 @@ Signal
               Mastracode Opencode Copilot Kimi Kiro Droid Amp Grok
               Hermes Kilo Qodercli Qwen Maki ]
   Program.String
-  Executable.[ Configured Explicit.Program ]
+  Executable.[ Configured Program ]
   Command.{ AgentName AgentKind Executable ⟦ String ⟧ }
   Text.String
   Keys.⟦ String ⟧
   Label.String
   UserId.Integer                                      ; a text caller's login
   PeerId.String                                       ; a signal peer's entry
-  Owner.[ Login.UserId                                ; who owns a pane: a text caller by its login,
-          Peer.PeerId ]                               ; a signal peer by its binding
+  Owner.[ UserId                                ; who owns a pane: a text caller by its login,
+          PeerId ]                               ; a signal peer by its binding
   State.[ Open Busy Idle Dead ]
   Attempt.[ Settled Uncertain ]
   Known.{ Pane Option<Label> State Attempt }
@@ -54,18 +54,18 @@ Signal
   TransportRefusal.{ SocketPath Message }
   MatrixRefusal.Message
   ObservedEffect.[ Done
-                   Created.Pane
+                   Pane
                    Listed.⟦ Known ⟧ ]
   StorePhase.[ BeforeEmission
-               Observed.ObservedEffect
+               ObservedEffect
                Uncertain ]
   StoreRefusal.{ MatrixRefusal StorePhase }
   Outcome.[ Done
-            Created.Pane
+            Pane
             Listed.⟦ Known ⟧
-            Refused.Refusal
+            Refusal
             Unknown.Pane
             AttemptInProgress.Pane
-            Unavailable.TransportRefusal
+            TransportRefusal
             Uncertain
-            StoreRefused.StoreRefusal ] ]
+            StoreRefusal ] ]

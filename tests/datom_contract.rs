@@ -50,8 +50,8 @@ fn a_response_round_trips() {
     round_trip::<Output>("Listed.AttemptInProgress.{ main wQ:pT }");
     round_trip::<Output>("SubscribeRefused.Unknown.{ main wQ:pT }");
     round_trip::<Output>("Unobserved.Unsubmitted");
-    round_trip::<Output>("Unobserved.Rejected.Unadmitted");
-    round_trip::<Output>("Unobserved.Rejected.Undecodable");
+    round_trip::<Output>("Unobserved.Rejection.Unadmitted");
+    round_trip::<Output>("Unobserved.Rejection.Undecodable");
     round_trip::<Output>("Unobserved.Unanswered");
     round_trip::<Output>("UnboundPeer");
 }
@@ -80,22 +80,22 @@ fn a_subscription_reads_as_its_frames() {
 
 #[test]
 fn an_owner_is_a_login_or_a_peer() {
-    round_trip::<Owner>("Login.1000");
-    round_trip::<Owner>("Peer.flow");
+    round_trip::<Owner>("UserId.1000");
+    round_trip::<Owner>("PeerId.flow");
     assert_eq!(
-        read::<Owner>("Login.1000").expect("a login reads"),
-        Owner::Login(UserId(1000))
+        read::<Owner>("UserId.1000").expect("a login reads"),
+        Owner::UserId(UserId(1000))
     );
     assert_eq!(
-        read::<Owner>("Peer.flow").expect("a peer reads"),
-        Owner::Peer(PeerId("flow".into()))
+        read::<Owner>("PeerId.flow").expect("a peer reads"),
+        Owner::PeerId(PeerId("flow".into()))
     );
     assert!(read::<Owner>("Nobody.1000").is_err());
 }
 
 #[test]
 fn a_store_refusal_reads_as_its_matrix_refusal_and_phase() {
-    round_trip::<Output>("Listed.StoreRefused.{ «store is closed» BeforeEmission }");
+    round_trip::<Output>("Listed.StoreRefusal.{ «store is closed» BeforeEmission }");
 }
 
 #[test]
@@ -108,6 +108,6 @@ fn wrong_shapes_and_unknown_variants_are_refused() {
     assert!(read::<Output>("Changed.{ { main wQ:pT } Idle }").is_err());
     assert!(read::<Output>("Unobserved").is_err());
     assert!(read::<Output>("Unobserved.Rejected").is_err());
-    assert!(read::<Output>("Unobserved.Rejected.Unknown").is_err());
+    assert!(read::<Output>("Unobserved.Rejection.Unknown").is_err());
     assert!(read::<Output>("UnboundPeer.foo").is_err());
 }

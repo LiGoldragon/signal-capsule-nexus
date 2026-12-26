@@ -1,5 +1,11 @@
 # Upgrades
 
+## 7.0.0
+
+Use Ethos Zero 54 and the shared Signal 20 / Datom Codec 0.43 stack. Both
+ends must use this contract: the named variants and the generated greeting
+change together. A string that can stand bare is refused in guillemets.
+
 ## 6.0.0 — generated ordinary contract identity
 
 Ethos Zero 41 generates `DIGEST` and the `Contracted` implementation for

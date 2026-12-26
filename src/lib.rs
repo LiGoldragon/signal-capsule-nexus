@@ -30,8 +30,8 @@ mod tests {
         use nexus::{Rejection, Unobserved};
         for output in [
             Output::Unobserved(Unobserved::Unsubmitted),
-            Output::Unobserved(Unobserved::Rejected(Rejection::Unadmitted)),
-            Output::Unobserved(Unobserved::Rejected(Rejection::Undecodable)),
+            Output::Unobserved(Unobserved::Rejection(Rejection::Unadmitted)),
+            Output::Unobserved(Unobserved::Rejection(Rejection::Undecodable)),
             Output::Unobserved(Unobserved::Unanswered),
             Output::UnboundPeer,
         ] {
@@ -85,7 +85,7 @@ mod tests {
             .expect("validate and restore public query");
         assert_eq!(restored_query, query);
 
-        let response = Output::Closed(Outcome::Refused(Refusal {
+        let response = Output::Closed(Outcome::Refusal(Refusal {
             error_code: ErrorCode("pane_close_refused".into()),
             exit_status_option: Some(ExitStatus(17)),
             message: Message("pane stayed open".into()),
