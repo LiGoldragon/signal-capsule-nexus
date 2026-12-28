@@ -3,8 +3,8 @@
 
   inputs = {
     base.url = "github:LiGoldragon/build-base";
-    ethos-zero = {
-      url = "github:LiGoldragon/ethos-zero/75fa8a10689914efbead641e12c85e787e719a79";
+    logos-zero = {
+      url = "github:LiGoldragon/logos-zero/750804a0b434367d558c5fd5ab0a198effc6ccd2";
       inputs.base.follows = "base";
     };
   };
@@ -13,7 +13,7 @@
   # committed, so evaluation imports no derivation:
   #   nix shell github:LiGoldragon/build-base#toolchain github:LiGoldragon/build-base#crate2nix -c crate2nix generate
   outputs =
-    { self, base, ethos-zero }:
+    { self, base, logos-zero }:
     base.lib.workspaceOutputs {
       cargoNix = ./Cargo.nix;
 
@@ -31,14 +31,14 @@
         in
         {
           generated = pkgs.runCommand "signal-capsule-nexus-generated" {
-            generator = ethos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default;
-            declaration = ./signal.ethos;
+            generator = logos-zero.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            declaration = ./signal.logos;
             committed = ./src/generated.rs;
             XDG_CONFIG_HOME = ./checks/configuration;
           } ''
             temporary="$(mktemp -d)"
-            "$generator/bin/ethos-zero" "Generate.{ [ $declaration ] $temporary }" | grep -q '^Generated'
-            cmp "$temporary/$(basename "$declaration" .ethos).rs" "$committed"
+            "$generator/bin/logos-zero" "Generate.{ [ $declaration ] $temporary }" | grep -q '^Generated'
+            cmp "$temporary/$(basename "$declaration" .logos).rs" "$committed"
             touch "$out"
           '';
           # The tests under the default feature set alone.

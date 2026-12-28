@@ -1,5 +1,12 @@
 # Upgrades
 
+## 7.0.1
+
+The language Ethos is named Logos. The generation is checked with
+Logos Zero 55.0.0 (`750804a`), and `signal.ethos` is now `signal.logos`.
+No public Rust name, generated Rust, archive, greeting or contract digest
+changes. Nothing to do but repin.
+
 ## 7.0.0
 
 Use Ethos Zero 54 and the shared Signal 20 / Datom Codec 0.43 stack. Both
